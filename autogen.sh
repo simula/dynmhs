@@ -1,4 +1,14 @@
 #!/usr/bin/env bash
+# ===========================================================================
+#                ____        _ _     _     _____           _
+#               | __ ) _   _(_) | __| |   |_   _|__   ___ | |___
+#               |  _ \| | | | | |/ _` |_____| |/ _ \ / _ \| / __|
+#               | |_) | |_| | | | (_| |_____| | (_) | (_) | \__ \
+#               |____/ \__,_|_|_|\__,_|     |_|\___/ \___/|_|___/
+#
+#                              --- Build-Tools ---
+#                    https://www.nntb.no/~dreibh/build-tools/
+# ===========================================================================
 #
 # Build Scripts
 # Copyright (C) 2002-2026 by Thomas Dreibholz
@@ -70,7 +80,7 @@ done
 
 UNAME="$(uname)"
 case "${UNAME}" in
-   Linux|SunOS|GNU)
+   Linux|SunOS|GNU|CYGWIN*|MINGW*|MSYS*|Windows_NT)
       installPrefix="/usr"
       ;;
    NetBSD)

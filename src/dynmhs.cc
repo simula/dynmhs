@@ -817,6 +817,13 @@ static bool cleanUpDynMHS(int sd)
 
 // ------ BEGIN-OF-USAGE-BLOCK ------
 // ###### Usage #############################################################
+#define HEADER(s)    "\x1b[4m" << (s) << "\x1b[0m"
+#define CMD(s)       "\x1b[1m" << (s) << "\x1b[0m"
+#define OPT(s)       "\x1b[1m" s "\x1b[0m"
+#define ARG(s)       "\x1b[4m" s "\x1b[0m"
+#define SYN(s)       "\x1b[1m" s "\x1b[0m"
+#define PIPE         SYN(" | ")
+#define ENTRY(s)     "\t" SYN("[") s SYN("]\n")
 [[ noreturn ]] static void usage(
    const char*                                        program,
    const boost::program_options::options_description& commandLineOptions,
@@ -834,9 +841,21 @@ static bool cleanUpDynMHS(int sd)
                                 "\a" + std::string(PROJECT_SOURCE_URL) + "\a" +
                                 std::string("\x1b]8;;\a\x1b[0m]"));
 
-   std::cerr << "Usage: " << program << " parameters" << "\n"
+   std::cerr << HEADER("Usage:") << "\n"
              << commandLineOptions << "\n"
-             << std::format("For further information, see the man page for {}, read the documentation at {}, examine the source code at {}, or consult your favourite LLM.",
+             << CMD(program) << "\n"
+                   ENTRY(OPT("-C") " " ARG("config_file") PIPE OPT("--config") " " ARG("config_file"))
+                   ENTRY(OPT("-O") " " ARG("log_file") PIPE OPT("--logfile") " " ARG("log_file"))
+                   ENTRY(OPT("-Z") " " ARG("on|off") PIPE OPT("--logcolor") " " ARG("on|off"))
+                   ENTRY(OPT("-N") " " ARG("interface:table_id") PIPE OPT("--network") " " ARG("interface:table_id"))
+                   ENTRY(OPT("-q") PIPE OPT("--quiet"))
+                   ENTRY(OPT("-!") PIPE OPT("--verbose"))
+             << CMD(program) << "\n"
+                   ENTRY(OPT("-h") PIPE OPT("--help"))
+             << CMD(program) << "\n"
+                   ENTRY(OPT("-v") PIPE OPT("--version"))
+             << "\n"
+             << std::format("For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM.",
                             manpage, homepage, repository) << "\n";
    std::exit(exitCode);
 }
